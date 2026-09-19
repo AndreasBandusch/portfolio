@@ -5,12 +5,14 @@
     </a>
 
     <nav class="nav-desktop" [attr.aria-label]="t().navHome">
-      <a routerLink="/" fragment="top" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{
-        t().navHome
+      <a routerLink="/" fragment="top" [class.active]="activeSection() === 'top'">{{ t().navHome }}</a>
+      <a routerLink="/" fragment="projekte" [class.active]="activeSection() === 'projekte'">{{ t().navWork }}</a>
+      <a routerLink="/" fragment="ueber-mich" [class.active]="activeSection() === 'ueber-mich'">{{
+        t().navAbout
       }}</a>
-      <a routerLink="/" fragment="projekte">{{ t().navWork }}</a>
-      <a routerLink="/" fragment="ueber-mich">{{ t().navAbout }}</a>
-      <a routerLink="/" fragment="technologien">{{ t().navSkills }}</a>
+      <a routerLink="/" fragment="technologien" [class.active]="activeSection() === 'technologien'">{{
+        t().navSkills
+      }}</a>
       <a routerLink="/kontakt" routerLinkActive="active">{{ t().navContact }}</a>
       <span class="lang-switch">
         <button type="button" [class.active]="lang() === 'de'" (click)="setLang('de')">DE</button>
@@ -38,13 +40,29 @@
       &times;
     </button>
   </div>
-  <a routerLink="/" fragment="top" (click)="closeMenu()">{{ t().navHome }}</a>
-  <a routerLink="/" fragment="projekte" (click)="closeMenu()">{{ t().navWork }}</a>
-  <a routerLink="/" fragment="ueber-mich" (click)="closeMenu()">{{ t().navAbout }}</a>
-  <a routerLink="/" fragment="technologien" (click)="closeMenu()">{{ t().navSkills }}</a>
-  <a routerLink="/kontakt" (click)="closeMenu()">{{ t().navContact }}</a>
-  <a routerLink="/impressum" (click)="closeMenu()">{{ t().navImprint }}</a>
-  <a routerLink="/datenschutz" (click)="closeMenu()">{{ t().navPrivacy }}</a>
+  <a routerLink="/" fragment="top" [class.active]="activeSection() === 'top'" (click)="closeMenu()">{{
+    t().navHome
+  }}</a>
+  <a routerLink="/" fragment="projekte" [class.active]="activeSection() === 'projekte'" (click)="closeMenu()">{{
+    t().navWork
+  }}</a>
+  <a
+    routerLink="/"
+    fragment="ueber-mich"
+    [class.active]="activeSection() === 'ueber-mich'"
+    (click)="closeMenu()"
+    >{{ t().navAbout }}</a
+  >
+  <a
+    routerLink="/"
+    fragment="technologien"
+    [class.active]="activeSection() === 'technologien'"
+    (click)="closeMenu()"
+    >{{ t().navSkills }}</a
+  >
+  <a routerLink="/kontakt" routerLinkActive="active" (click)="closeMenu()">{{ t().navContact }}</a>
+  <a routerLink="/impressum" routerLinkActive="active" (click)="closeMenu()">{{ t().navImprint }}</a>
+  <a routerLink="/datenschutz" routerLinkActive="active" (click)="closeMenu()">{{ t().navPrivacy }}</a>
   <div class="lang-switch dark">
     <button type="button" [class.active]="lang() === 'de'" (click)="setLang('de')">DE</button>
     <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
