@@ -1,186 +1,383 @@
-@import 'colors.less';
-@import 'typography.less';
+@import '../../../styles/theme.less';
 
-@breakpoint: 900px;
+@nav-bp: 768px; // Tailwind md wie im Prototyp: darunter Burger-Menü
+@cta-bp: 1100px;
 
+// Fixer, durchsichtiger Header über dem Inhalt (fixed top-0 inset-x-0 z-40 px-6 md:px-10).
 :host {
-  display: block;
-  height: 70px;
-  border-bottom: 1px solid @color-border-subtle;
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 10;
-  background: @color-white;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding-inline: @t-pad-sm;
+
+  @media (min-width: @t-bp-md) {
+    padding-inline: @t-pad-md;
+  }
 }
 
-.inner {
-  .container();
+// Linie und Weichzeichner laufen über die volle Fensterbreite, der Inhalt bleibt in 1400px.
+// Eigenes Pseudo-Element statt Filter am Host: backdrop-filter würde den Host zum
+// Containing Block des fixierten Mobilmenüs machen.
+:host::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-bottom: 1px solid @t-line;
+  backdrop-filter: blur(10px);
+  pointer-events: none;
 }
 
+// max-w-[1400px] mx-auto flex items-center justify-between py-5 border-b border-ink/10
 .bar {
+  position: relative;
+  z-index: 2; // über dem Mobilmenü, damit der Burger zum Schließen sichtbar bleibt
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: @space-md + 6px; // 22px, matches Mockup
+  max-width: @t-container-max;
+  margin-inline: auto;
+  padding-block: 20px;
 }
 
+// ─── Wortmarke ─────────────────────────────────────────────────────────────
 .wordmark {
-  font-family: @font-mono;
-  font-size: @size-h4 - 4px; // 16px
-  font-weight: 500;
-  color: @color-text-strong;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity .25s ease;
+}
 
-  .accent {
-    color: @color-accent;
+.bar:has(.burger[aria-expanded='true']) .wordmark {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wordmark-initials {
+  .t-display();
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.wordmark-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border: 1px solid @t-lime-dim;
+  border-radius: @t-radius-pill;
+  .t-label(11px, .05em);
+  color: @t-ink;
+  transition: all .3s;
+}
+
+.wordmark:hover .wordmark-pill {
+  background: @t-lime-dim;
+  transform: scale(1.05);
+}
+
+// ─── Navigation ────────────────────────────────────────────────────────────
+.nav-desktop {
+  display: none;
+  align-items: center;
+  gap: 40px;
+  .t-label(13px, .05em);
+
+  @media (min-width: @nav-bp) {
+    display: flex;
   }
 }
 
-.nav-desktop {
-  display: flex;
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s ease;
+  }
+
+  &:hover::after,
+  &.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.tools {
+  display: none;
   align-items: center;
-  gap: @space-xl - 4px; // 28px
+  gap: 16px;
 
-  a {
-    font-family: @font-mono;
-    font-size: 13px; // eigener Wert aus dem Mockup, kein Typografie-Token dafür
-    color: @color-text;
-    text-decoration: none;
-    padding-bottom: 2px;
-    border-bottom: 1px solid transparent;
-    transition: @transition;
+  @media (min-width: @nav-bp) {
+    display: flex;
+  }
+}
 
-    &:hover {
-      color: @color-accent;
+.cta {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid @t-line-strong;
+  border-radius: @t-radius-pill;
+  .t-label(13px, .05em);
+  transition:
+    color .15s,
+    background-color .15s;
+
+  &:hover {
+    background: @t-ink;
+    color: @t-paper;
+  }
+
+  @media (min-width: @cta-bp) {
+    display: inline-flex;
+  }
+
+  // "← Zur Startseite" ist kurz und passt schon ab dem Nav-Breakpoint (Prototyp: md)
+  &.cta-back {
+    @media (min-width: @nav-bp) {
+      display: inline-flex;
     }
+  }
+}
 
-    &.active {
-      color: @color-text-strong;
-      border-bottom-color: @color-text-strong;
+// ─── DE/EN-Schalter ────────────────────────────────────────────────────────
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid @t-line-strong;
+  border-radius: @t-radius-pill;
+  .t-label(11px, .05em);
+
+  .thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    height: calc(100% - 6px);
+    border-radius: @t-radius-pill;
+    background: @t-lime;
+    transition: transform .35s @t-ease-inout;
+  }
+
+  &[data-active='en'] .thumb {
+    transform: translateX(100%);
+  }
+
+  button {
+    position: relative;
+    z-index: 1;
+    min-width: 34px;
+    padding: 5px 10px;
+    border: 0;
+    border-radius: @t-radius-pill;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    opacity: .55;
+    cursor: pointer;
+    transition:
+      opacity .3s ease,
+      color .3s ease;
+
+    &.is-active {
+      opacity: 1;
+      color: @t-ink;
     }
   }
 
-  @media (max-width: @breakpoint) {
+  &.on-ink {
+    border-color: fade(@t-paper, 25%);
+    margin-top: 8px;
+    font-size: 14px;
+  }
+}
+
+// ─── Burger ────────────────────────────────────────────────────────────────
+.burger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  @media (min-width: @nav-bp) {
     display: none;
   }
 }
 
-.lang-switch {
-  display: flex;
-  gap: @space-sm - 2px; // 6px
-  font-family: @font-mono;
-  font-size: @size-label-xs;
-
-  button {
-    background: transparent;
-    color: @color-text-muted;
-    border: 1px solid @color-border;
-    border-radius: @radius-sm;
-    padding: 4px 9px;
-    font: inherit;
-    cursor: pointer;
-    transition: @transition;
-
-    &.active {
-      background: @color-accent;
-      color: @color-white;
-      border-color: @color-accent;
-    }
-  }
-
-  &.dark button {
-    color: @color-accent-soft;
-    border-color: @color-on-dark-border;
-
-    &.active {
-      background: @color-white;
-      color: @color-text-strong;
-      border-color: @color-white;
-    }
-  }
-}
-
-.burger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: transparent;
-  border: 0;
-  padding: 6px;
-  margin: -6px;
-  cursor: pointer;
-
-  @media (max-width: @breakpoint) {
-    display: flex;
-  }
-}
-
 .burger-line {
-  display: block;
   width: 22px;
-  height: 2px;
-  background: @color-text-strong;
+  height: 1.5px;
+  background: @t-ink;
   transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
+    transform .3s ease,
+    opacity .3s ease,
+    background-color .3s ease;
+}
 
-  &:nth-child(1).open {
-    transform: translateY(7px) rotate(45deg);
-  }
+.burger[aria-expanded='true'] {
+  .burger-line {
+    background: @t-paper;
 
-  &:nth-child(2).open {
-    opacity: 0;
-  }
+    &:first-child {
+      transform: translateY(3.25px) rotate(45deg);
+    }
 
-  &:nth-child(3).open {
-    transform: translateY(-7px) rotate(-45deg);
+    &:last-child {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
   }
 }
 
-.nav-overlay {
-  display: none;
+// ─── Mobilmenü (fixed inset-0 z-30 bg-ink text-paper …) ────────────────────
+.mobile-menu {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 1;
+  display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  gap: @space-lg - 4px; // 20px
-  padding: @space-md + 6px; // 22px
-  background: rgba(15, 23, 42, 0.97);
+  gap: 24px;
+  padding-inline: 32px;
+  background: @t-ink;
+  color: @t-paper;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-100%);
+  transition:
+    transform .45s @t-ease-inout,
+    visibility 0s .45s;
 
-  &.open {
-    display: flex;
+  &.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
   }
 
   a {
-    font-family: @font-serif;
-    font-size: 26px;
-    color: @color-accent-soft;
-    text-decoration: none;
+    .t-display();
+    font-size: 36px;
+    line-height: 40px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity .4s ease,
+      transform .4s ease;
 
-    &:hover,
-    &.active {
-      color: @color-white;
+    &:focus-visible {
+      outline-color: @t-lime;
     }
   }
 
-  .overlay-top {
-    display: flex;
-    justify-content: flex-end;
-    padding-bottom: @space-sm;
-  }
-
-  .close-btn {
-    background: transparent;
-    border: 0;
-    color: @color-white;
-    font-size: 26px;
-    line-height: 1;
-    cursor: pointer;
-    padding: 4px 8px;
+  &.is-open a {
+    opacity: 1;
+    transform: none;
   }
 
   .lang-switch {
-    padding-top: @space-md - 2px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity .4s ease,
+      transform .4s ease;
+  }
+
+  &.is-open .lang-switch {
+    opacity: 1;
+    transform: none;
+  }
+
+  &.is-open a:nth-child(1) { transition-delay: .08s; }
+  &.is-open a:nth-child(2) { transition-delay: .14s; }
+  &.is-open a:nth-child(3) { transition-delay: .20s; }
+  &.is-open a:nth-child(4) { transition-delay: .26s; }
+  &.is-open a:nth-child(5) { transition-delay: .32s; }
+  &.is-open a:nth-child(6) { transition-delay: .38s; }
+  &.is-open a:nth-child(7) { transition-delay: .44s; }
+  &.is-open .lang-switch { transition-delay: .5s; }
+}
+
+.lang-switch button:focus-visible,
+.burger:focus-visible {
+  outline-offset: 3px;
+}
+
+.mobile-menu button:focus-visible {
+  outline-color: @t-lime;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .mobile-menu a,
+  .mobile-menu .lang-switch,
+  .lang-switch .thumb {
+    transition: none;
+  }
+}
+
+// ─── Über dunklen Flächen (Kontaktband, Fußzeile): helle Schrift ───────────
+// In der Vorlage nicht vorgesehen — dort ist die Tintenschrift über dem
+// Kontaktband unleserlich. Gesteuert über Header.onDark().
+:host {
+  transition: color .3s ease;
+}
+
+:host(.is-dark) {
+  color: @t-paper;
+
+  &::before {
+    border-bottom-color: @t-on-ink-line;
+  }
+
+  .wordmark-pill {
+    color: @t-paper;
+  }
+
+  .cta {
+    border-color: fade(@t-paper, 25%);
+
+    &:hover {
+      background: @t-paper;
+      color: @t-ink;
+    }
+  }
+
+  .lang-switch:not(.on-ink) {
+    border-color: fade(@t-paper, 25%);
+  }
+
+  .burger-line {
+    background: @t-paper;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline-color: @t-lime;
   }
 }

@@ -4,6 +4,10 @@ export interface ContentBlock {
   h: string;
   mail?: string;
   mailAfter?: boolean;
+  /** Alle Zeilen in einem Absatz mit Zeilenumbrüchen (Adresse, Kontaktdaten) statt je ein Absatz. */
+  compact?: boolean;
+  /** Wortlaut innerhalb der Zeilen, der als Link zum Kontaktformular (/#kontakt) dargestellt wird. */
+  formLink?: string;
   lines: string[];
 }
 
@@ -20,6 +24,8 @@ export interface Fact {
 
 export interface Skill {
   name: string;
+  /** Index in skillGroupTitles (Karte im Technologien-Abschnitt). */
+  group: number;
 }
 
 export interface SubjectOption {
@@ -51,8 +57,9 @@ export interface Language {
   kicker: string;
   heroTitle: string;
   heroText: string;
+  /** Wort aus heroTitle, das mit Marker hervorgehoben wird. */
+  heroAccent: string;
   ctaPrimary: string;
-  ctaSecondary: string;
 
   workTitle: string;
   workMeta: string;
@@ -60,14 +67,19 @@ export interface Language {
   aboutTitle: string;
   about1: string;
   about2: string;
+  aboutPortraitAlt: string;
+  aboutWorkAlt: string;
+  closeLabel: string;
 
   skillsTitle: string;
+  skillGroupTitles: string[];
 
   contactTitle: string;
+  /** Wort aus contactTitle, das in Akzentfarbe steht. */
+  contactAccent: string;
   contactText: string;
-  contactPageTitle: string;
-  contactPageText: string;
 
+  formLead: string;
   fName: string;
   fMail: string;
   fSubject: string;
@@ -79,27 +91,26 @@ export interface Language {
   formSuccess: string;
   formError: string;
 
-  directTitle: string;
-  availTitle: string;
-  availText: string;
   availBadge: string;
 
   copyright: string;
+  footerNote: string;
   linkLive: string;
   linkCode: string;
+  legalKicker: string;
+  backHome: string;
 
   privacyTitle: string;
   privacyNote: string;
-  privacyNav: string[];
   privacyBlocks: ContentBlock[];
 
   imprintTitle: string;
   imprintNote: string;
-  imprintNav: string[];
   imprintBlocks: ContentBlock[];
 
   contactRows: ContactRow[];
   facts: Fact[];
+  aboutFacts: Fact[];
   skills: Skill[];
   projects: Project[];
 }

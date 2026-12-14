@@ -1,14 +1,33 @@
 <section id="top">
   <div class="inner">
-    <div class="portrait">
-      <img src="/images/portrait-hero.webp" width="264" height="264" alt="Andreas Bandusch" fetchpriority="high" />
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>{{ t().kicker }}</p>
+
+    <h1>
+      {{ titleParts().before }}@if (titleParts().accent) {<em>{{ titleParts().accent }}</em>}{{ titleParts().after }}
+    </h1>
+
+    <div class="lead-row">
+      <p class="lead">{{ t().heroText }}</p>
+
+      <div class="actions">
+        <a routerLink="/" fragment="projekte" class="cta-arrow">
+          <span class="circle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4V20M12 20L5 13M12 20L19 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          {{ t().ctaPrimary }}
+        </a>
+      </div>
     </div>
-    <div class="kicker">{{ t().kicker }}</div>
-    <h1>{{ t().heroTitle }}</h1>
-    <p>{{ t().heroText }}</p>
-    <div class="cta-row">
-      <a routerLink="/" fragment="projekte" class="cta-primary">{{ t().ctaPrimary }}</a>
-      <a routerLink="/kontakt" class="cta-secondary">{{ t().ctaSecondary }}</a>
-    </div>
+
+    <dl class="stats" appReveal>
+      @for (fact of t().facts; track fact.k) {
+        <div class="stat">
+          <dt>{{ fact.k }}</dt>
+          <dd>{{ fact.v }}</dd>
+        </div>
+      }
+    </dl>
   </div>
 </section>

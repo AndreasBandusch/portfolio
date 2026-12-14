@@ -1,0 +1,35 @@
+@import '../../../styles/theme.less';
+
+:host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 10px;
+  height: 10px;
+  border-radius: @t-radius-pill;
+  background: @t-lime;
+  pointer-events: none;
+  opacity: 0;
+  // Der Mix-Modus hält den Punkt auf hellem und dunklem Grund sichtbar.
+  mix-blend-mode: difference;
+  transition:
+    width .2s ease,
+    height .2s ease,
+    opacity .2s ease;
+}
+
+:host(.is-active) {
+  opacity: 1;
+}
+
+:host(.is-hover) {
+  width: 44px;
+  height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}

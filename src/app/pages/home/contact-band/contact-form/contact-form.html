@@ -12,36 +12,24 @@
         <input type="email" name="email" required [(ngModel)]="email" [disabled]="sending()" />
       </label>
     </div>
-    @if (variant() === 'full') {
-      <label>
-        <span>{{ t().fSubject }}</span>
-        <select name="subject" required [(ngModel)]="subject" [disabled]="sending()">
-          <option value="" disabled selected>{{ t().fSubjectHint }}</option>
-          @for (option of t().subjectOptions; track option.value) {
-            <option [value]="option.value">{{ option.label }}</option>
-          }
-        </select>
-      </label>
-    }
     <label>
       <span>{{ t().fMsg }}</span>
       <textarea
         name="message"
-        [rows]="variant() === 'full' ? 6 : 4"
+        rows="4"
         required
         [(ngModel)]="message"
         [disabled]="sending()"
       ></textarea>
     </label>
-    @if (variant() === 'full') {
-      <label class="privacy">
-        <input type="checkbox" name="privacy" required [(ngModel)]="privacyAccepted" [disabled]="sending()" />
-        <span>{{ t().fPrivacy }}</span>
-      </label>
-    }
     @if (error()) {
       <p class="status error" role="alert">{{ t().formError }}</p>
     }
-    <button type="submit" [disabled]="sending()">{{ t().fSend }}</button>
+    <button type="submit" [disabled]="sending()">
+      <span>{{ t().fSend }}</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
   </form>
 }

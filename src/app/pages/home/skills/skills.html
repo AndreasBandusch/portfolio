@@ -1,9 +1,21 @@
 <section id="technologien">
   <div class="inner">
-    <h2>{{ t().skillsTitle }}</h2>
-    <div class="badges">
-      @for (skill of t().skills; track skill.name) {
-        <span class="badge">{{ skill.name }}</span>
+    <div class="head" appReveal>
+      <p class="eyebrow">02 — {{ t().navSkills }}</p>
+      <h2>{{ t().skillsTitle }}</h2>
+    </div>
+
+    <div class="cards">
+      @for (group of groups(); track group.title; let i = $index) {
+        <div class="skill-card" [appReveal]="i">
+          <p class="num">/ 0{{ i + 1 }}</p>
+          <h3>{{ group.title }}</h3>
+          <ul class="tags">
+            @for (name of group.items; track name) {
+              <li>{{ name }}</li>
+            }
+          </ul>
+        </div>
       }
     </div>
   </div>

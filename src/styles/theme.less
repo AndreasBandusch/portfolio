@@ -1,0 +1,113 @@
+// Portfolio bandusch.com — Design-Tokens (Papier / Tinte / Limette)
+// Stand 13.12.2026. Werte 1:1 aus dem Prototyp (portfolio-test-only), dessen
+// Tailwind-Klassen hier in LESS übersetzt sind (1 Tailwind-Einheit = 4 px).
+//
+// Kontrast (WCAG, berechnet):
+//   ink auf paper 15.78 | soft auf paper 6.43 | ink auf lime 14.45 | paper auf ink 15.78
+//   lime-dim auf paper 1.31 (!)  → @t-lime-dim als Textfarbe unterschreitet AA bewusst,
+//   weil der Prototyp es so zeigt (Akzentwort im Hero). Siehe @t-accent-text.
+
+// ─── Farben ────────────────────────────────────────────────────────────────
+@t-paper:        #f3eee4;
+@t-paper-dim:    #eae3d4;
+@t-ink:          #17150f;
+@t-ink-soft:     #5a5546;
+@t-lime:         #d6f23c;
+@t-lime-dim:     #bfe02c;
+
+// Akzentfarbe, wenn sie als SCHRIFT auf Papier steht (Hero-Akzentwort, Karten-Nummern).
+@t-accent-text:  @t-lime-dim;
+
+@t-line:         fade(@t-ink, 10%);   // border-ink/10
+@t-line-strong:  fade(@t-ink, 20%);   // border-ink/20
+@t-on-ink-muted: fade(@t-paper, 60%); // text-paper/60
+@t-on-ink-faint: fade(@t-paper, 50%); // text-paper/50
+@t-on-ink-line:  fade(@t-paper, 15%); // border-paper/15
+
+// ─── Schriften ─────────────────────────────────────────────────────────────
+@t-font-display: 'Fraunces', serif;
+@t-font-body:    'Schibsted Grotesk', sans-serif;
+@t-font-mono:    'IBM Plex Mono', monospace;
+
+// ─── Layout ────────────────────────────────────────────────────────────────
+@t-container-max: 1400px;   // max-w-[1400px] (Inhaltsbreite ohne Seitenrand)
+@t-pad-sm:        24px;     // px-6
+@t-pad-md:        40px;     // md:px-10
+@t-bp-md:         768px;    // Tailwind md
+
+@t-size-body:    16px;
+
+@t-radius-card:   20px;     // 1.25rem (skill-card)
+@t-radius-photo:  16px;     // rounded-2xl
+@t-radius-small:  12px;     // rounded-xl
+@t-radius-pill:   999px;
+
+@t-ease-out:      cubic-bezier(.16, 1, .3, 1);
+@t-ease-inout:    cubic-bezier(.65, 0, .35, 1);
+
+// Zentrierter Innenbereich: max-w-[1400px] mx-auto, Seitenrand px-6 md:px-10.
+// Der Rand liegt als Padding im Container, die Inhaltsbreite bleibt 1400 px.
+.t-container() {
+  max-width: (@t-container-max + 2 * @t-pad-sm);
+  margin-inline: auto;
+  padding-inline: @t-pad-sm;
+
+  @media (min-width: @t-bp-md) {
+    max-width: (@t-container-max + 2 * @t-pad-md);
+    padding-inline: @t-pad-md;
+  }
+}
+
+// py-28 md:py-36
+.t-section() {
+  padding-block: 112px;
+
+  @media (min-width: @t-bp-md) {
+    padding-block: 144px;
+  }
+}
+
+// Fraunces mit den Features des Prototyps (.font-display)
+.t-display() {
+  font-family: @t-font-display;
+  font-feature-settings: 'ss01' 1, 'calt' 1;
+}
+
+// Mono-Label in Versalien (font-mono uppercase tracking-…)
+.t-label(@size: 12px, @tracking: .05em) {
+  font-family: @t-font-mono;
+  font-size: @size;
+  letter-spacing: @tracking;
+  text-transform: uppercase;
+}
+
+// Sektions-Eyebrow: "01 — Label" (font-mono text-xs tracking-[0.2em] text-ink-soft mb-4)
+.t-eyebrow() {
+  .t-label(12px, .2em);
+  margin-bottom: 16px;
+  color: @t-ink-soft;
+}
+
+// Sektionsüberschrift: font-display text-4xl md:text-[3.2vw] leading-tight
+.t-h2() {
+  .t-display();
+  font-size: 36px;
+  line-height: 1.25;
+  font-weight: 400;
+
+  @media (min-width: @t-bp-md) {
+    font-size: 3.2vw;
+  }
+}
+
+// .tag aus dem Prototyp
+.t-tag() {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid fade(@t-ink, 15%);
+  border-radius: @t-radius-pill;
+  font-family: @t-font-mono;
+  font-size: .75rem;
+  letter-spacing: .02em;
+  color: @t-ink-soft;
+}

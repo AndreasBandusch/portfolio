@@ -1,8 +1,23 @@
 <section>
   <div class="inner">
-    <h2>{{ t().contactTitle }}</h2>
-    <p>{{ t().contactText }}</p>
+    <p class="eyebrow" appReveal>04 — {{ t().navContact }}</p>
+    <h2 [appReveal]="1">{{ titleParts().before }}@if (titleParts().accent) {<span class="accent">{{ titleParts().accent }}</span>}{{ titleParts().after }}</h2>
+    <p class="text" [appReveal]="1">{{ t().contactText }}</p>
 
-    <app-contact-form variant="compact" />
+    <div class="links-row" [appReveal]="2">
+      @if (mail(); as m) {
+        <a [href]="m.href" class="email-link">{{ m.v }}</a>
+      }
+      <div class="socials">
+        @for (s of socials(); track s.k) {
+          <a [href]="s.href" target="_blank" rel="noopener" class="social-link">{{ s.k }}</a>
+        }
+      </div>
+    </div>
+
+    <div class="form" [appReveal]="3">
+      <p class="form-lead">{{ t().formLead }}</p>
+      <app-contact-form />
+    </div>
   </div>
 </section>

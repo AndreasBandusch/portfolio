@@ -1,70 +1,51 @@
-<header>
-  <div class="inner bar">
-    <a routerLink="/" fragment="top" class="wordmark" (click)="closeMenu()">
-      bandusch<span class="accent">.com</span>
-    </a>
+<header class="bar">
+  <a routerLink="/" fragment="top" class="wordmark" (click)="closeMenu()">
+    <span class="wordmark-initials">AB</span>
+    <span class="wordmark-pill">com</span>
+  </a>
 
-    <nav class="nav-desktop" [attr.aria-label]="t().navHome">
-      <a routerLink="/" fragment="top" [class.active]="activeSection() === 'top'">{{ t().navHome }}</a>
-      <a routerLink="/" fragment="projekte" [class.active]="activeSection() === 'projekte'">{{ t().navWork }}</a>
-      <a routerLink="/" fragment="ueber-mich" [class.active]="activeSection() === 'ueber-mich'">{{
-        t().navAbout
-      }}</a>
-      <a routerLink="/" fragment="technologien" [class.active]="activeSection() === 'technologien'">{{
-        t().navSkills
-      }}</a>
-      <a routerLink="/kontakt" routerLinkActive="active">{{ t().navContact }}</a>
-      <span class="lang-switch">
-        <button type="button" [class.active]="lang() === 'de'" (click)="setLang('de')">DE</button>
-        <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
-      </span>
-    </nav>
+  <nav class="nav-desktop" [attr.aria-label]="t().navHome">
+    <a routerLink="/" fragment="ueber-mich" class="nav-link" [class.active]="activeSection() === 'ueber-mich'">{{ t().navAbout }}</a>
+    <a routerLink="/" fragment="technologien" class="nav-link" [class.active]="activeSection() === 'technologien'">{{ t().navSkills }}</a>
+    <a routerLink="/" fragment="projekte" class="nav-link" [class.active]="activeSection() === 'projekte'">{{ t().navWork }}</a>
+    <a routerLink="/" fragment="kontakt" class="nav-link" [class.active]="activeSection() === 'kontakt'">{{ t().navContact }}</a>
+  </nav>
 
-    <button
-      type="button"
-      class="burger"
-      (click)="toggleMenu()"
-      [attr.aria-label]="lang() === 'de' ? 'Menü' : 'Menu'"
-      [attr.aria-expanded]="menuOpen()"
-    >
-      <span class="burger-line" [class.open]="menuOpen()"></span>
-      <span class="burger-line" [class.open]="menuOpen()"></span>
-      <span class="burger-line" [class.open]="menuOpen()"></span>
-    </button>
+  <div class="tools">
+    @if (isHome()) {
+      <a routerLink="/" fragment="kontakt" class="cta">{{ t().availBadge }}</a>
+    } @else {
+      <a routerLink="/" class="cta cta-back">{{ t().backHome }}</a>
+    }
+
+    <div class="lang-switch" role="group" [attr.aria-label]="lang() === 'de' ? 'Sprache wählen' : 'Choose language'" [attr.data-active]="lang()">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" [class.is-active]="lang() === 'de'" [attr.aria-pressed]="lang() === 'de'" (click)="setLang('de')">DE</button>
+      <button type="button" [class.is-active]="lang() === 'en'" [attr.aria-pressed]="lang() === 'en'" (click)="setLang('en')">EN</button>
+    </div>
   </div>
+
+  <button
+    type="button"
+    class="burger"
+    (click)="toggleMenu()"
+    [attr.aria-label]="menuOpen() ? (lang() === 'de' ? 'Menü schließen' : 'Close menu') : (lang() === 'de' ? 'Menü öffnen' : 'Open menu')"
+    [attr.aria-expanded]="menuOpen()"
+  >
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
 </header>
 
-<div class="nav-overlay" [class.open]="menuOpen()">
-  <div class="overlay-top">
-    <button type="button" class="close-btn" (click)="closeMenu()" [attr.aria-label]="lang() === 'de' ? 'Schließen' : 'Close'">
-      &times;
-    </button>
-  </div>
-  <a routerLink="/" fragment="top" [class.active]="activeSection() === 'top'" (click)="closeMenu()">{{
-    t().navHome
-  }}</a>
-  <a routerLink="/" fragment="projekte" [class.active]="activeSection() === 'projekte'" (click)="closeMenu()">{{
-    t().navWork
-  }}</a>
-  <a
-    routerLink="/"
-    fragment="ueber-mich"
-    [class.active]="activeSection() === 'ueber-mich'"
-    (click)="closeMenu()"
-    >{{ t().navAbout }}</a
-  >
-  <a
-    routerLink="/"
-    fragment="technologien"
-    [class.active]="activeSection() === 'technologien'"
-    (click)="closeMenu()"
-    >{{ t().navSkills }}</a
-  >
-  <a routerLink="/kontakt" routerLinkActive="active" (click)="closeMenu()">{{ t().navContact }}</a>
-  <a routerLink="/impressum" routerLinkActive="active" (click)="closeMenu()">{{ t().navImprint }}</a>
-  <a routerLink="/datenschutz" routerLinkActive="active" (click)="closeMenu()">{{ t().navPrivacy }}</a>
-  <div class="lang-switch dark">
-    <button type="button" [class.active]="lang() === 'de'" (click)="setLang('de')">DE</button>
-    <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+<div class="mobile-menu" [class.is-open]="menuOpen()" [attr.aria-hidden]="!menuOpen()">
+  <a routerLink="/" fragment="ueber-mich" (click)="closeMenu()">{{ t().navAbout }}</a>
+  <a routerLink="/" fragment="technologien" (click)="closeMenu()">{{ t().navSkills }}</a>
+  <a routerLink="/" fragment="projekte" (click)="closeMenu()">{{ t().navWork }}</a>
+  <a routerLink="/" fragment="kontakt" (click)="closeMenu()">{{ t().navContact }}</a>
+
+  <div class="lang-switch on-ink" role="group" [attr.aria-label]="lang() === 'de' ? 'Sprache wählen' : 'Choose language'" [attr.data-active]="lang()">
+    <span class="thumb" aria-hidden="true"></span>
+    <button type="button" [class.is-active]="lang() === 'de'" [attr.aria-pressed]="lang() === 'de'" (click)="setLang('de')">DE</button>
+    <button type="button" [class.is-active]="lang() === 'en'" [attr.aria-pressed]="lang() === 'en'" (click)="setLang('en')">EN</button>
   </div>
 </div>

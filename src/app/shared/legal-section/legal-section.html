@@ -1,34 +1,35 @@
 <section class="legal-page">
-  <div class="container">
-    <div class="page-head">
-      <div class="kicker">{{ kicker() }}</div>
-      <h1>{{ title() }}</h1>
-      <p>{{ note() }}</p>
-    </div>
+  <div class="column">
+    <p class="kicker">{{ kicker() }}</p>
+    <h1>{{ title() }}.</h1>
 
-    <div class="grid">
-      <!-- Echte Sprungmarken statt der reinen Deko-Labels im Mockup. -->
-      <nav class="side-nav" [attr.aria-label]="title()">
-        @for (item of navItems(); track item; let i = $index) {
-          <a [routerLink]="[]" [fragment]="'block-' + i">{{ item }}</a>
-        }
-      </nav>
-      <div class="blocks">
-        @for (block of blocks(); track block.h; let i = $index) {
-          <div class="block" [id]="'block-' + i">
-            <h2>{{ block.h }}</h2>
+    <div class="legal-content">
+      @for (block of blocks(); track block.h) {
+        <h2>{{ block.h }}</h2>
+        @if (block.compact) {
+          <p>
             @if (block.mail && !block.mailAfter) {
-              <a [href]="'mailto:' + block.mail">{{ block.mail }}</a>
+              <a [href]="'mailto:' + block.mail" class="legal-link">{{ block.mail }}</a><br />
             }
-            @for (line of block.lines; track line) {
-              <p>{{ line }}</p>
+            @for (line of block.lines; track line; let last = $last) {
+              @for (part of parts(line, block.formLink); track $index) {@if (part.link) {<a routerLink="/" fragment="kontakt" class="legal-link">{{ part.text }}</a>} @else {{{ part.text }}}}@if (!last || (block.mail && block.mailAfter)) {<br />}
             }
             @if (block.mail && block.mailAfter) {
-              <a [href]="'mailto:' + block.mail">{{ block.mail }}</a>
+              <a [href]="'mailto:' + block.mail" class="legal-link">{{ block.mail }}</a>
             }
-          </div>
+          </p>
+        } @else {
+          @if (block.mail && !block.mailAfter) {
+            <p><a [href]="'mailto:' + block.mail" class="legal-link">{{ block.mail }}</a></p>
+          }
+          @for (line of block.lines; track line) {
+            <p>{{ line }}</p>
+          }
+          @if (block.mail && block.mailAfter) {
+            <p><a [href]="'mailto:' + block.mail" class="legal-link">{{ block.mail }}</a></p>
+          }
         }
-      </div>
+      }
     </div>
   </div>
 </section>

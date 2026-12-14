@@ -1,43 +1,95 @@
-@import 'colors.less';
-@import 'typography.less';
+@import '../../../../styles/theme.less';
 
+// section: px-6 md:px-10 py-28 md:py-36 bg-paper-dim border-y border-ink/10
 :host {
   display: block;
-  border-bottom: 1px solid @color-border-subtle;
-}
+  padding-inline: @t-pad-sm;
+  .t-section();
+  background: @t-paper-dim;
+  border-block: 1px solid @t-line;
 
-.inner {
-  .container();
-  display: grid;
-  grid-template-columns: @column-side 1fr;
-  gap: @space-2xl; // 56px
-  padding-block: @space-2xl + 4px; // 60px
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-    gap: @space-md;
+  @media (min-width: @t-bp-md) {
+    padding-inline: @t-pad-md;
   }
 }
 
-h2 {
-  font-size: @size-h2;
+.inner {
+  max-width: @t-container-max;
+  margin-inline: auto;
 }
 
-.badges {
+// mb-16
+.head {
+  margin-bottom: 64px;
+}
+
+.eyebrow {
+  .t-eyebrow();
+}
+
+h2 {
+  .t-h2();
+}
+
+// grid md:grid-cols-3 gap-10 md:gap-8
+.cards {
+  display: grid;
+  gap: 40px;
+
+  @media (min-width: @t-bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+
+// .skill-card
+.skill-card {
+  padding: 2rem 1.75rem;
+  border: 1px solid fade(@t-ink, 10%);
+  border-radius: @t-radius-card;
+  background: @t-paper;
+  transition:
+    transform .35s @t-ease-out,
+    box-shadow .35s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -20px fade(@t-ink, 25%);
+  }
+}
+
+// font-mono text-sm text-lime-dim mb-6
+.num {
+  margin-bottom: 24px;
+  font-family: @t-font-mono;
+  font-size: 14px;
+  line-height: 20px;
+  color: @t-accent-text;
+}
+
+// font-display text-2xl mb-5
+h3 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+// flex flex-wrap gap-2
+.tags {
   display: flex;
   flex-wrap: wrap;
-  gap: @space-sm + 2px; // 10px
-  align-content: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    .t-tag();
+  }
 }
 
-.badge {
-  font-family: @font-mono;
-  font-size: @size-small - 2px; // 13px
-  color: @color-text-strong;
-  white-space: nowrap;
-  flex: 0 0 auto;
-  padding: 8px 14px;
-  border: 1px solid @color-border;
-  border-radius: @radius-sm;
-  background: @color-surface;
+@media (prefers-reduced-motion: reduce) {
+  .skill-card {
+    transition: none;
+  }
 }

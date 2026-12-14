@@ -1,0 +1,56 @@
+@import '../../../../styles/theme.less';
+
+// bg-ink text-paper py-5 -rotate-1 (Band ragt seitlich minimal über den Viewport,
+// overflow-x: clip verhindert einen horizontalen Scrollbalken)
+:host {
+  display: block;
+  overflow-x: clip;
+}
+
+.band {
+  padding-block: 20px;
+  overflow: hidden;
+  background: @t-ink;
+  color: @t-paper;
+  transform: rotate(-1deg);
+}
+
+// font-display italic text-2xl md:text-3xl, gap 1.5rem
+.track {
+  .t-display();
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: max-content;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 32px;
+  animation: marquee 48s linear infinite;
+
+  @media (min-width: @t-bp-md) {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  span {
+    white-space: nowrap;
+  }
+}
+
+.sep {
+  color: @t-lime;
+  font-style: normal;
+  opacity: .7;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

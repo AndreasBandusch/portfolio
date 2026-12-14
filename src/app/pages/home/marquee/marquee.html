@@ -1,0 +1,10 @@
+<div class="band">
+  <div class="track">
+    @for (copy of copies; track copy) {
+      @for (skill of t().skills; track skill.name) {
+        <span>{{ skill.name }}</span>
+        <span class="sep">·</span>
+      }
+    }
+  </div>
+</div>

@@ -1,81 +1,243 @@
-@import 'colors.less';
-@import 'typography.less';
+@import '../../../../styles/theme.less';
 
+// section: px-6 md:px-10 py-28 md:py-36
 :host {
   display: block;
-  background: @color-surface;
-  border-top: 1px solid @color-border-subtle;
-  border-bottom: 1px solid @color-border-subtle;
-}
+  padding-inline: @t-pad-sm;
+  .t-section();
 
-.inner {
-  .container();
-  display: grid;
-  grid-template-columns: @column-side 1fr;
-  gap: @space-2xl; // 56px
-  padding-block: @space-2xl + 4px; // 60px
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-    gap: @space-lg;
+  @media (min-width: @t-bp-md) {
+    padding-inline: @t-pad-md;
   }
 }
 
-.portrait {
+// max-w-[1400px] mx-auto grid md:grid-cols-12 gap-12 md:gap-8
+.inner {
+  display: grid;
+  gap: 48px;
+  max-width: @t-container-max;
+  margin-inline: auto;
+
+  @media (min-width: @t-bp-md) {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 32px;
+  }
+}
+
+.side {
+  @media (min-width: @t-bp-md) {
+    grid-column: span 4;
+  }
+}
+
+.content {
+  @media (min-width: @t-bp-md) {
+    grid-column: 6 / span 7;
+    // Text und Fakten als Einheit vertikal mittig zur Foto-Collage der linken Spalte
+    align-self: center;
+  }
+}
+
+.eyebrow {
+  .t-eyebrow();
+}
+
+h2 {
+  .t-h2();
+  white-space: pre-line; // \n in den Sprachdateien = <br> der Vorlage
+}
+
+// ─── Foto-Collage (mt-10 relative, padding-right/bottom 1.5rem) ────────────
+.collage {
   position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+  margin-top: 40px;
+  padding: 0 24px 24px 0;
+}
+
+.frame {
+  position: relative;
+  display: block;
   overflow: hidden;
+  background: @t-ink;
 
   img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 }
 
-.content {
+.main {
+  aspect-ratio: 4 / 5;
+  border-radius: @t-radius-photo;
+}
+
+.secondary {
+  position: absolute;
+  right: -24px;
+  bottom: -24px;
+  width: 46%;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 4px solid @t-paper;
+  border-radius: @t-radius-small;
+  box-shadow: 0 14px 30px -14px fade(@t-ink, 40%);
+  transform: rotate(3deg);
+  transition: transform .4s ease;
+  cursor: zoom-in;
+}
+
+.collage:hover .secondary {
+  transform: rotate(0deg);
+}
+
+.zoom {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
   display: flex;
-  flex-direction: column;
-  gap: @space-md;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: @t-radius-pill;
+  background: fade(@t-paper, 90%);
+  color: @t-ink;
+  opacity: 0;
+  transform: scale(.8);
+  transition:
+    opacity .25s ease,
+    transform .25s ease;
 }
 
-h2 {
-  font-size: @size-h2;
+.secondary:hover .zoom,
+.secondary:focus-visible .zoom {
+  opacity: 1;
+  transform: scale(1);
 }
 
-p {
-  max-width: @measure-text;
-  font-size: @size-body;
-  line-height: @leading-loose;
-  color: @color-text;
-  text-wrap: pretty;
-
-  &:first-of-type {
-    font-size: @size-lead;
+@media (hover: none) {
+  .zoom {
+    opacity: 1;
+    transform: none;
   }
 }
 
+// ─── Text: text-xl md:text-2xl leading-relaxed font-display / mt-6 text-ink-soft max-w-xl
+.lead {
+  .t-display();
+  font-size: 20px;
+  line-height: 1.625;
+  font-weight: 400;
+
+  // Prototyp: md:text-2xl überschreibt leading-relaxed mit 2rem
+  @media (min-width: @t-bp-md) {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+.text {
+  max-width: 36rem;
+  margin-top: 24px;
+  line-height: 1.625;
+  color: @t-ink-soft;
+}
+
+// ─── Fakten: mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-ink/10 pt-8
 .facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: @space-3xl - 20px; // 44px
-  padding-top: @space-sm;
-  font-family: @font-mono;
-  font-size: @size-label;
-}
-
-.fact {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-
-  .k {
-    color: @color-text-muted;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 24px;
+  margin: 48px 0 0;
+  padding-top: 32px;
+  border-top: 1px solid fade(@t-ink, 10%);
+  dt {
+    .t-label(12px, .05em);
+    color: @t-ink-soft;
   }
 
-  .v {
-    font-size: @size-small;
-    color: @color-text-strong;
+  // font-display text-lg mt-1
+  dd {
+    .t-display();
+    margin: 4px 0 0;
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 400;
+  }
+}
+
+// ─── Lightbox ──────────────────────────────────────────────────────────────
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 4rem 1.5rem;
+  border: 0;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+
+  &[open] {
+    display: flex;
+    animation: fade .35s ease;
+  }
+
+  &::backdrop {
+    background: fade(@t-ink, 94%);
+  }
+
+  img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6);
+  }
+}
+
+.close {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid fade(@t-paper, 25%);
+  border-radius: @t-radius-pill;
+  background: transparent;
+  color: @t-paper;
+  cursor: pointer;
+  transition: border-color .3s ease;
+
+  &:hover {
+    border-color: @t-lime;
+  }
+
+  &:focus-visible {
+    outline-color: @t-lime;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secondary,
+  .zoom {
+    transition: none;
+  }
+
+  .lightbox[open] {
+    animation: none;
   }
 }

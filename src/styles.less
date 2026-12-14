@@ -1,6 +1,6 @@
-@import 'styles/colors.less';
-@import 'styles/typography.less';
 @import 'styles/fonts.less';
+@import 'styles/theme.less';
+@import 'styles/effects.less';
 
 * {
   box-sizing: border-box;
@@ -12,10 +12,10 @@ body {
   padding: 0;
 }
 
-// Anker-Links (Nav → Sektionen) landen sonst unter dem sticky Header (70px).
+// Anker-Links (Nav → Sektionen) landen sonst unter dem fixen Header (~78px).
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 70px;
+  scroll-padding-top: 78px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -25,21 +25,23 @@ html {
 }
 
 body {
-  font-family: @font-sans;
-  font-size: @size-body;
-  line-height: @leading-body;
-  color: @color-text;
-  background: @color-white;
+  font-family: @t-font-body;
+  font-size: @t-size-body;
+  line-height: 1.5; // Tailwind-Standard; Elemente setzen ihre eigene Zeilenhöhe
+  color: @t-ink;
+  background: @t-paper;
   -webkit-font-smoothing: antialiased;
 }
 
+// Überschriften erben Größe und Gewicht (wie Tailwind-Preflight); Gewicht setzt
+// jede Komponente selbst (H1 500, H2/H3 400).
 h1,
 h2,
 h3,
 h4 {
-  font-family: @font-serif;
-  font-weight: 600;
-  color: @color-text-strong;
+  .t-display();
+  font-size: inherit;
+  font-weight: 400;
   margin: 0;
 }
 
@@ -47,16 +49,11 @@ p {
   margin: 0;
 }
 
-// Links sind immer unterstrichen — Farbe allein darf einen Link nicht
-// kennzeichnen (Barrierefreiheit), siehe Vault-Notiz.
+// Links: wie im Prototyp (Preflight) ohne Farbe und Unterstrich; Unterstreichung
+// setzen die Komponenten dort, wo der Prototyp sie zeigt (Fließtext-Links).
 a {
-  color: @color-accent;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-
-  &:hover {
-    color: @color-accent-dark;
-  }
+  color: inherit;
+  text-decoration: none;
 }
 
 button {
@@ -71,7 +68,35 @@ img {
 // Gemeinsamer Container für Header, Footer und Sektionsinhalte innerhalb
 // randloser Bänder — siehe Vault-Notiz, Abschnitt "Layout".
 .container {
-  max-width: @container-max;
-  margin-inline: auto;
-  padding-inline: @container-pad;
+  .t-container();
+}
+
+// Fokus-Rahmen: Tinte auf Papier (15.78:1), Limette auf dunklen Flächen.
+// Limette allein wäre auf Papier unsichtbar (1.09:1).
+:focus-visible {
+  outline: 2px solid @t-ink;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: @t-lime;
+  color: @t-ink;
+}
+
+// Offenes Foto-Lightbox-<dialog> sperrt das Scrollen der Seite dahinter.
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+// Startseite: Fußzeile schließt das Kontaktband ab (mt-24, Trennlinie, pt-8,
+// unten py-28 / md:py-40 des Bandes) — im Prototyp liegt diese Zeile im Band.
+body:has(app-contact-band) app-footer {
+  --footer-pt: 96px;
+  --footer-pb: 48px; // Prototyp: 112/160px (Polster des Bandes), hier bewusst kürzer
+  --footer-line-w: 1px;
+  --footer-bar-pt: 32px;
+
+  @media (min-width: @t-bp-md) {
+    --footer-pb: 64px;
+  }
 }

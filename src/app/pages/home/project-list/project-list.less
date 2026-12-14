@@ -1,166 +1,224 @@
-@import 'colors.less';
-@import 'typography.less';
+@import '../../../../styles/theme.less';
 
+// section: px-6 md:px-10 py-28 md:py-36
+:host {
+  display: block;
+  padding-inline: @t-pad-sm;
+  .t-section();
+
+  @media (min-width: @t-bp-md) {
+    padding-inline: @t-pad-md;
+  }
+}
+
+.inner {
+  max-width: @t-container-max;
+  margin-inline: auto;
+}
+
+// reveal mb-16 md:mb-20
 .head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-block: @space-2xl + 8px @space-md + 2px; // 64px / 18px, angenähert an 56px/18px aus dem Mockup
-  padding-top: @space-2xl; // 56px
+  margin-bottom: 64px;
 
-  h2 {
-    font-size: @size-h2;
+  @media (min-width: @t-bp-md) {
+    margin-bottom: 80px;
   }
 }
 
-.meta {
-  font-family: @font-mono;
-  font-size: @size-label;
-  color: @color-text-muted;
+.eyebrow {
+  .t-eyebrow();
 }
 
-.rows {
-  display: flex;
-  flex-direction: column;
-  padding-bottom: @space-2xl; // 56px
+h2 {
+  .t-h2();
+  white-space: pre-line; // \n in den Sprachdateien = <br> der Vorlage
 }
 
-.row {
-  position: relative;
+// grid md:grid-cols-2 gap-x-8 gap-y-16
+.grid {
   display: grid;
-  grid-template-columns: 56px 1fr @column-image;
-  gap: @space-xl; // 32px
-  // padding-inline + margin-inline (Gegenmargin) statt fester Breite: die
-  // Hover-Tönung darf 20px über den Inhalt hinausragen, der Inhalt selbst
-  // (Ziffer, Text, Bild) bleibt exakt auf der Containerkante — deckungsgleich
-  // mit "Ausgewählte Projekte" darüber. Kein Token für 20px, eigener Wert
-  // aus dem Mockup.
-  padding: (@space-xl - 2px) 20px; // 30px / 20px
-  margin-inline: -20px;
-  align-items: start;
-  transition: @transition;
+  gap: 64px 32px;
 
-  // Trennlinie als ::before statt border-top: border-top würde am
-  // verbreiterten Border-Box der Zeile kleben und dadurch 20px über den
-  // Inhalt hinausragen — die Notiz verlangt aber ausdrücklich, dass
-  // Trennlinien zwischen Projektzeilen mit dem Inhalt enden. left/right
-  // gleich dem Padding-Inline holt die Linie auf Content-Breite zurück,
-  // unabhängig von der verbreiterten Row selbst.
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 20px;
-    right: 20px;
-    height: 1px;
-    background: @color-border-subtle;
-  }
-
-  &:hover {
-    background: @color-surface;
-
-    .image {
-      border-color: @color-accent;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.13);
-      transform: translateY(-2px);
-    }
-  }
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-    gap: @space-md;
+  @media (min-width: @t-bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+    // Zeilenabstand übernimmt das padding der Karten (s. .card), damit die Zeilen innerhalb
+    // einer Karte nicht durch den Grid-Gap auseinandergezogen werden
+    row-gap: 0;
+    margin-bottom: -64px;
   }
 }
 
-.num {
-  font-family: @font-serif;
-  font-size: @size-h3;
-  color: @color-accent-soft;
-
-  @media (max-width: 760px) {
-    display: none;
+// Nebeneinander stehende Karten teilen sich die Zeilen (Bild, Titel, Text, Tags, Links) per
+// Subgrid: Tags und Links beginnen so in beiden Karten auf gleicher Höhe, auch wenn Text
+// oder Tags unterschiedlich viele Zeilen brauchen.
+.card {
+  @media (min-width: @t-bp-md) {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding-bottom: 64px;
   }
 }
 
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: @space-md - 2px; // 12px
-}
-
-.title-line {
-  display: flex;
-  align-items: baseline;
-  gap: @space-md - 2px; // 14px
-
-  h3 {
-    font-size: @size-h3;
-  }
-}
-
-.year {
-  font-family: @font-mono;
-  font-size: @size-label;
-  color: @color-text-muted;
-}
-
-.desc {
-  max-width: @measure-narrow;
-  font-size: @size-body;
-  line-height: @leading-body;
-  color: @color-text;
-  text-wrap: pretty;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: @space-sm;
-}
-
-.tag {
-  font-family: @font-mono;
-  font-size: 11px;
-  color: @color-accent;
-  background: @color-accent-tint;
-  padding: 5px 10px;
-  border-radius: @radius-sm;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: @space-lg - 4px; // 18px
-  padding-top: 2px;
-
-  a {
-    font-size: @size-small - 1px; // 14px
-    color: @color-text-strong;
-
-    &:hover {
-      color: @color-accent;
-    }
-  }
-}
-
-.image {
+// aspect-[16/10] rounded-2xl overflow-hidden, bg-ink
+.frame {
   position: relative;
-  width: @column-image;
   aspect-ratio: 16 / 10;
-  border: 1px solid @color-border-subtle;
-  transition:
-    border-color 0.18s ease,
-    box-shadow 0.18s ease,
-    transform 0.18s ease;
   overflow: hidden;
+  border-radius: @t-radius-photo;
+  background: @t-ink;
+  transition: transform .5s @t-ease-out;
 
   img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
+}
 
-  @media (max-width: 760px) {
+.card:hover .frame {
+  transform: translateY(-6px);
+}
+
+// Das ganze Bild ist ein Link zum Live-Projekt (Hinweis „↗“ unten rechts beim Hover).
+.frame-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.open {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: @t-lime;
+  color: @t-ink;
+  font-size: 18px;
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition:
+    opacity .3s ease,
+    transform .3s @t-ease-out;
+}
+
+.frame img {
+  transition: transform .6s @t-ease-out;
+}
+
+.frame-link:hover ~ img,
+.card:hover .frame img {
+  transform: scale(1.04);
+}
+
+.frame-link:hover .open {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  // Touch: Hinweis dauerhaft zeigen, da es keinen Hover gibt
+  .open {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.num {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: .3rem .7rem;
+  border-radius: @t-radius-pill;
+  background: fade(@t-ink, 55%);
+  backdrop-filter: blur(4px);
+  font-family: @t-font-mono;
+  font-size: .75rem;
+  letter-spacing: .05em;
+  color: @t-paper;
+}
+
+// font-display text-2xl md:text-3xl mt-6
+h3 {
+  margin-top: 24px;
+  font-size: 24px;
+  line-height: 32px;
+
+  @media (min-width: @t-bp-md) {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+
+// mt-2 text-ink-soft max-w-md
+.desc {
+  max-width: 28rem;
+  margin-top: 8px;
+  color: @t-ink-soft;
+}
+
+// mt-4 flex flex-wrap gap-2
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    .t-tag();
+  }
+}
+
+// mt-5 flex items-center gap-6 font-mono text-xs uppercase tracking-wider
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 20px;
+  .t-label(12px, .05em);
+}
+
+.project-link {
+  position: relative;
+  color: @t-ink-soft;
+  transition: color .3s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
     width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s ease;
+  }
+
+  &:hover {
+    color: @t-ink;
+
+    &::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    transition: none;
   }
 }

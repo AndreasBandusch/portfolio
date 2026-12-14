@@ -13,8 +13,8 @@ export const EN: Language = {
   heroTitle: 'Applications that stay maintainable for years.',
   heroText:
     'For three years I have been building web interfaces for business applications – today mainly with Angular and TypeScript. This page shows a selection of the projects I was responsible for.',
+  heroAccent: 'maintainable',
   ctaPrimary: 'View projects',
-  ctaSecondary: 'Get in touch',
 
   workTitle: 'Selected work',
   workMeta: '2023 – 2026',
@@ -24,15 +24,18 @@ export const EN: Language = {
     'I build front ends for applications many people use every day: online shops, product catalogs, customer portals. My focus is clear architecture and dependable state management.',
   about2:
     'In projects I work closely with business owners, design and backend teams, document decisions, and hand over code a team can keep working with.',
+  aboutPortraitAlt: 'Portrait of Andreas Bandusch',
+  aboutWorkAlt: 'Andreas Bandusch at his desk, two screens with code',
+  closeLabel: 'Close',
 
   skillsTitle: 'Technologies',
+  skillGroupTitles: ['Frontend', 'Backend & Data', 'Tools & Workflow'],
 
   contactTitle: "Let's talk about your project.",
+  contactAccent: 'project',
   contactText: 'I welcome enquiries about permanent roles or simply a professional exchange.',
-  contactPageTitle: 'Send me a message.',
-  contactPageText:
-    'For enquiries about permanent roles or a professional exchange. I usually reply within two working days.',
 
+  formLead: 'Or write to me directly',
   fName: 'Name',
   fMail: 'Email',
   fSubject: 'Subject',
@@ -48,32 +51,24 @@ export const EN: Language = {
   formSuccess: 'Thank you for your message! I usually reply within two working days.',
   formError: "That didn't work, sorry. Feel free to email me directly at kontakt@bandusch.com.",
 
-  directTitle: 'Direct contact',
-  availTitle: 'Availability',
-  availText: 'For permanent roles I am available to talk at any time.',
   availBadge: 'Open to enquiries',
 
-  copyright: '© 2026 Andreas Bandusch',
+  copyright: '© 2026 Andreas Bandusch. All rights reserved.',
+  footerNote: 'Designed & built in Essen — with Angular, without the bloat.',
   linkLive: 'View live',
-  linkCode: 'Code on GitHub',
+  linkCode: 'GitHub',
+  legalKicker: 'Legal',
+  backHome: '← Back to home',
 
   privacyTitle: 'Privacy policy',
   privacyNote:
     'This policy covers bandusch.com and all subdomains hosting individual projects. Personal data is processed only where it is necessary to operate.',
-  privacyNav: [
-    'Controller',
-    'Contact form',
-    'Server log files',
-    'Fonts and external content',
-    'Project sites on subdomains',
-    'Your rights',
-    'Right to complain',
-  ],
   privacyBlocks: [
     {
       h: 'Controller',
       mail: 'kontakt@bandusch.com',
       mailAfter: true,
+      compact: true,
       lines: [
         'Responsible for the data processing on this site:',
         'Andreas Bandusch',
@@ -130,10 +125,9 @@ export const EN: Language = {
 
   imprintTitle: 'Legal notice',
   imprintNote: 'Information pursuant to § 5 DDG (German Digital Services Act).',
-  imprintNav: ['Provider', 'Contact', 'Liability for content', 'Liability for links', 'Copyright'],
   imprintBlocks: [
-    { h: 'Provider', lines: ['Andreas Bandusch', 'Kupferdreher Markt 9', '45257 Essen', 'Germany'] },
-    { h: 'Contact', mail: 'kontakt@bandusch.com', lines: ['Or use the contact form on this site.'] },
+    { h: 'Provider', compact: true, lines: ['Andreas Bandusch', 'Kupferdreher Markt 9', '45257 Essen', 'Germany'] },
+    { h: 'Contact', compact: true, mail: 'kontakt@bandusch.com', formLink: 'contact form on this site', lines: ['Or use the contact form on this site.'] },
     {
       h: 'Liability for content',
       lines: [
@@ -165,24 +159,31 @@ export const EN: Language = {
   ],
 
   facts: [
-    { k: 'Experience', v: '3+ years' },
-    { k: 'Location', v: 'Essen area' },
-    { k: 'Working mode', v: 'Remote' },
+    { k: 'Years of experience', v: '03+' },
+    { k: 'Location Essen region', v: 'Essen' },
+    { k: 'Working mode Remote', v: 'Remote' },
+  ],
+
+  aboutFacts: [
+    { k: 'Location', v: 'Essen region, Germany' },
+    { k: 'Focus', v: 'Front end with Angular & TypeScript' },
+    { k: 'Availability', v: 'Open to full-time roles, 100% remote' },
+    { k: 'Way of working', v: 'Close to business, design & backend' },
   ],
 
   skills: [
-    { name: 'Angular / TypeScript' },
-    { name: 'JavaScript (ES6)' },
-    { name: 'Angular Material' },
-    { name: 'RxJS / Signals' },
-    { name: 'HTML / CSS' },
-    { name: 'SCSS / LESS' },
-    { name: 'NestJS / Node.js' },
-    { name: 'PostgreSQL' },
-    { name: 'REST APIs / WebSockets' },
-    { name: 'Firebase' },
-    { name: 'Docker' },
-    { name: 'Git' },
+    { name: 'Angular / TypeScript', group: 0 },
+    { name: 'JavaScript (ES6)', group: 0 },
+    { name: 'Angular Material', group: 0 },
+    { name: 'RxJS / Signals', group: 0 },
+    { name: 'HTML / CSS', group: 0 },
+    { name: 'SCSS / LESS', group: 0 },
+    { name: 'NestJS / Node.js', group: 1 },
+    { name: 'PostgreSQL', group: 1 },
+    { name: 'REST APIs / WebSockets', group: 1 },
+    { name: 'Firebase', group: 1 },
+    { name: 'Docker', group: 2 },
+    { name: 'Git', group: 2 },
   ],
 
   projects: [
@@ -194,7 +195,7 @@ export const EN: Language = {
       imageAlt: 'DA-Bubble: channel view with message list and thread sidebar',
       tags: ['Angular 22 zoneless', 'Signals / RxJS', 'NestJS', 'PostgreSQL', 'Docker'],
       desc: 'A real-time team chat built single-handedly as a fullstack project: zoneless Angular with signals and RxJS, NestJS back end, PostgreSQL, messages over WebSockets. Runs containerised with Docker Compose on my own VPS.',
-      liveUrl: '',
+      liveUrl: 'https://da-bubble.bandusch.com',
       codeUrl: 'https://github.com/AndreasBandusch/DA-Bubble',
     },
     {
@@ -205,7 +206,7 @@ export const EN: Language = {
       imageAlt: 'Join: kanban board with task columns and drag and drop',
       tags: ['Angular', 'Firebase', 'RxJS'],
       desc: 'A kanban task manager built with Angular and Angular Material: tasks move by drag and drop, each with due date, priority and assigned contacts. Data and authentication run on Firebase.',
-      liveUrl: '',
+      liveUrl: 'https://join.bandusch.com',
       codeUrl: 'https://github.com/AndreasBandusch/join',
     },
     {
@@ -216,7 +217,7 @@ export const EN: Language = {
       imageAlt: 'El Pollo Loco: gameplay scene during the boss fight',
       tags: ['JavaScript', 'OOP', 'Canvas'],
       desc: 'A jump-and-run game written in object-oriented vanilla JavaScript, no framework. Characters and objects modelled as classes, rendering on Canvas with a custom game loop and collision detection.',
-      liveUrl: '',
+      liveUrl: 'https://el-pollo-loco.bandusch.com',
       codeUrl: 'https://github.com/AndreasBandusch/el-pollo-loco',
     },
     {
@@ -225,7 +226,7 @@ export const EN: Language = {
       year: '2026',
       image: '/images/project-portfolio.webp',
       imageAlt: 'bandusch.com: hero section of this portfolio site',
-      tags: ['Angular 22 zoneless', 'SSR/SSG', 'i18n'],
+      tags: ['Angular 22 zoneless', 'SSR/SSG', 'Signal-i18n'],
       desc: 'This portfolio site itself: Angular 22 zoneless with prerendering instead of client-side rendering, so search engines and link previews see real HTML. A custom signal-based translation service for German and English, with no second build or language routes.',
       liveUrl: '/',
       codeUrl: 'https://github.com/AndreasBandusch/portfolio',

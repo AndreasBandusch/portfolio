@@ -13,27 +13,30 @@ export const DE: Language = {
   heroTitle: 'Anwendungen, die auch nach Jahren wartbar bleiben.',
   heroText:
     'Seit drei Jahren baue ich Weboberflächen für Fachanwendungen – heute vor allem mit Angular und TypeScript. Auf dieser Seite finden Sie eine Auswahl der Projekte, für die ich verantwortlich war.',
+  heroAccent: 'wartbar',
   ctaPrimary: 'Projekte ansehen',
-  ctaSecondary: 'Kontakt aufnehmen',
 
-  workTitle: 'Ausgewählte Projekte',
+  workTitle: 'Arbeit, auf die\nich stolz bin.',
   workMeta: '2023 – 2026',
 
-  aboutTitle: 'Über mich',
+  aboutTitle: 'Code mit\nHandschrift.',
   about1:
     'Ich entwickle Frontends für Anwendungen, die täglich von vielen Menschen benutzt werden: Onlineshops, Produktkataloge, Kundenportale. Mein Schwerpunkt liegt auf klarer Architektur und verlässlicher Zustandsverwaltung.',
   about2:
     'In Projekten arbeite ich eng mit Fachbereich, Design und Backend zusammen, dokumentiere Entscheidungen und übergebe Code, mit dem ein Team weiterarbeiten kann.',
+  aboutPortraitAlt: 'Porträt von Andreas Bandusch',
+  aboutWorkAlt: 'Andreas Bandusch am Arbeitsplatz, zwei Bildschirme mit Code',
+  closeLabel: 'Schließen',
 
-  skillsTitle: 'Technologien',
+  skillsTitle: 'Was ich mitbringe.',
+  skillGroupTitles: ['Frontend', 'Backend & Daten', 'Tools & Workflow'],
 
   contactTitle: 'Sprechen wir über Ihr Projekt.',
+  contactAccent: 'Projekt',
   contactText:
     'Ich freue mich über Anfragen zu einer Festanstellung oder einem fachlichen Austausch.',
-  contactPageTitle: 'Schreiben Sie mir.',
-  contactPageText:
-    'Für Anfragen zu einer Festanstellung oder einem fachlichen Austausch. Ich antworte in der Regel innerhalb von zwei Werktagen.',
 
+  formLead: 'Oder direkt hier schreiben',
   fName: 'Name',
   fMail: 'E-Mail',
   fSubject: 'Anliegen',
@@ -50,32 +53,24 @@ export const DE: Language = {
   formSuccess: 'Danke für Ihre Nachricht! Ich melde mich in der Regel innerhalb von zwei Werktagen.',
   formError: 'Das hat leider nicht geklappt. Schreiben Sie mir gerne direkt an kontakt@bandusch.com.',
 
-  directTitle: 'Direkter Kontakt',
-  availTitle: 'Verfügbarkeit',
-  availText: 'Für eine Festanstellung bin ich jederzeit ansprechbar.',
   availBadge: 'Offen für Anfragen',
 
-  copyright: '© 2026 Andreas Bandusch',
+  copyright: '© 2026 Andreas Bandusch. Alle Rechte vorbehalten.',
+  footerNote: 'Gestaltet & gebaut in Essen — mit Angular, ohne Ballast.',
   linkLive: 'Live ansehen',
-  linkCode: 'Code auf GitHub',
+  linkCode: 'GitHub',
+  legalKicker: 'Rechtliches',
+  backHome: '← Zur Startseite',
 
   privacyTitle: 'Datenschutzerklärung',
   privacyNote:
     'Diese Erklärung gilt für bandusch.com und alle Subdomains, auf denen einzelne Projekte erreichbar sind. Personenbezogene Daten werden nur dort verarbeitet, wo es für den Betrieb nötig ist.',
-  privacyNav: [
-    'Verantwortlicher',
-    'Kontaktformular',
-    'Server-Logfiles',
-    'Schriften und externe Inhalte',
-    'Projektseiten auf Subdomains',
-    'Ihre Rechte',
-    'Beschwerderecht',
-  ],
   privacyBlocks: [
     {
       h: 'Verantwortlicher',
       mail: 'kontakt@bandusch.com',
       mailAfter: true,
+      compact: true,
       lines: [
         'Verantwortlich für die Datenverarbeitung auf dieser Seite:',
         'Andreas Bandusch',
@@ -131,10 +126,9 @@ export const DE: Language = {
 
   imprintTitle: 'Impressum',
   imprintNote: 'Angaben gemäß § 5 DDG.',
-  imprintNav: ['Anbieter', 'Kontakt', 'Haftung für Inhalte', 'Haftung für Links', 'Urheberrecht'],
   imprintBlocks: [
-    { h: 'Anbieter', lines: ['Andreas Bandusch', 'Kupferdreher Markt 9', '45257 Essen', 'Deutschland'] },
-    { h: 'Kontakt', mail: 'kontakt@bandusch.com', lines: ['Oder über das Kontaktformular dieser Seite.'] },
+    { h: 'Anbieter', compact: true, lines: ['Andreas Bandusch', 'Kupferdreher Markt 9', '45257 Essen', 'Deutschland'] },
+    { h: 'Kontakt', compact: true, mail: 'kontakt@bandusch.com', formLink: 'Kontaktformular dieser Seite', lines: ['Oder über das Kontaktformular dieser Seite.'] },
     {
       h: 'Haftung für Inhalte',
       lines: [
@@ -166,24 +160,31 @@ export const DE: Language = {
   ],
 
   facts: [
-    { k: 'Erfahrung', v: '3+ Jahre' },
+    { k: 'Jahre Erfahrung', v: '03+' },
+    { k: 'Standort Region Essen', v: 'Essen' },
+    { k: 'Arbeitsweise Remote', v: 'Remote' },
+  ],
+
+  aboutFacts: [
     { k: 'Standort', v: 'Region Essen' },
-    { k: 'Arbeitsweise', v: 'Remote' },
+    { k: 'Fokus', v: 'Frontend mit Angular & TypeScript' },
+    { k: 'Verfügbarkeit', v: 'Offen für Festanstellung, 100 % remote' },
+    { k: 'Arbeitsweise', v: 'Eng mit Fachbereich, Design & Backend' },
   ],
 
   skills: [
-    { name: 'Angular / TypeScript' },
-    { name: 'JavaScript (ES6)' },
-    { name: 'Angular Material' },
-    { name: 'RxJS / Signals' },
-    { name: 'HTML / CSS' },
-    { name: 'SCSS / LESS' },
-    { name: 'NestJS / Node.js' },
-    { name: 'PostgreSQL' },
-    { name: 'REST-APIs / WebSockets' },
-    { name: 'Firebase' },
-    { name: 'Docker' },
-    { name: 'Git' },
+    { name: 'Angular / TypeScript', group: 0 },
+    { name: 'JavaScript (ES6)', group: 0 },
+    { name: 'Angular Material', group: 0 },
+    { name: 'RxJS / Signals', group: 0 },
+    { name: 'HTML / CSS', group: 0 },
+    { name: 'SCSS / LESS', group: 0 },
+    { name: 'NestJS / Node.js', group: 1 },
+    { name: 'PostgreSQL', group: 1 },
+    { name: 'REST-APIs / WebSockets', group: 1 },
+    { name: 'Firebase', group: 1 },
+    { name: 'Docker', group: 2 },
+    { name: 'Git', group: 2 },
   ],
 
   projects: [
@@ -195,7 +196,7 @@ export const DE: Language = {
       imageAlt: 'DA-Bubble: Channel-Ansicht mit Nachrichtenliste und Thread-Seitenleiste',
       tags: ['Angular 22 zoneless', 'Signals / RxJS', 'NestJS', 'PostgreSQL', 'Docker'],
       desc: 'Team-Chat in Echtzeit, allein als Fullstack-Projekt umgesetzt: zoneless Angular mit Signals und RxJS, NestJS-Backend, PostgreSQL, Nachrichten über WebSockets. Läuft containerisiert über Docker Compose auf meinem eigenen VPS.',
-      liveUrl: '',
+      liveUrl: 'https://da-bubble.bandusch.com',
       codeUrl: 'https://github.com/AndreasBandusch/DA-Bubble',
     },
     {
@@ -206,7 +207,7 @@ export const DE: Language = {
       imageAlt: 'Join: Kanban-Board mit Aufgaben-Spalten und Drag-&-Drop',
       tags: ['Angular', 'Firebase', 'RxJS'],
       desc: 'Kanban-Task-Manager mit Angular und Angular Material: Aufgaben per Drag & Drop verschieben, mit Fälligkeit, Priorität und zugewiesenen Kontakten. Daten und Authentifizierung laufen über Firebase.',
-      liveUrl: '',
+      liveUrl: 'https://join.bandusch.com',
       codeUrl: 'https://github.com/AndreasBandusch/join',
     },
     {
@@ -217,7 +218,7 @@ export const DE: Language = {
       imageAlt: 'El Pollo Loco: Spielszene mit Endboss-Kampf',
       tags: ['JavaScript', 'OOP', 'Canvas'],
       desc: 'Jump-and-Run-Spiel, objektorientiert in Vanilla JavaScript ohne Framework. Figuren und Objekte als eigene Klassen, Rendering über Canvas mit eigenem Game Loop und Kollisionsprüfung.',
-      liveUrl: '',
+      liveUrl: 'https://el-pollo-loco.bandusch.com',
       codeUrl: 'https://github.com/AndreasBandusch/el-pollo-loco',
     },
     {
@@ -226,7 +227,7 @@ export const DE: Language = {
       year: '2026',
       image: '/images/project-portfolio.webp',
       imageAlt: 'bandusch.com: Hero-Bereich dieser Portfolio-Seite',
-      tags: ['Angular 22 zoneless', 'SSR/SSG', 'i18n'],
+      tags: ['Angular 22 zoneless', 'SSR/SSG', 'Signal-i18n'],
       desc: 'Diese Portfolio-Seite selbst: Angular 22 zoneless mit Prerendering statt Client-Side-Rendering, damit Suchmaschinen und Link-Vorschauen echtes HTML sehen. Eigener Signal-basierter Translation Service für Deutsch und Englisch, ganz ohne zweiten Build oder Sprach-Routen.',
       liveUrl: '/',
       codeUrl: 'https://github.com/AndreasBandusch/portfolio',
