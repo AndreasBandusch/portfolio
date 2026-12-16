@@ -81,8 +81,8 @@ export const EN: Language = {
     {
       h: 'Contact form',
       lines: [
-        'If you use the contact form, I process your name, email address, chosen subject and message in order to answer your enquiry. The legal basis is your consent under Art. 6(1)(a) GDPR and my legitimate interest in replying under (f).',
-        'The data is not passed on to third parties and is deleted once the enquiry is closed, unless statutory retention periods apply. You can withdraw your consent at any time.',
+        'If you use the contact form, I process your name, email address and message in order to answer your enquiry. The legal basis is my legitimate interest in replying under Art. 6(1)(f) GDPR.',
+        'The data is not passed on to third parties and is deleted once the enquiry is closed, unless statutory retention periods apply.',
       ],
     },
     {

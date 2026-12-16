@@ -82,8 +82,8 @@ export const DE: Language = {
     {
       h: 'Kontaktformular',
       lines: [
-        'Wenn Sie das Kontaktformular nutzen, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse, das gewählte Anliegen und Ihre Nachricht, um die Anfrage zu beantworten. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO sowie mein berechtigtes Interesse an der Beantwortung nach lit. f.',
-        'Die Daten werden nicht an Dritte weitergegeben und gelöscht, sobald die Anfrage abgeschlossen ist und keine gesetzlichen Aufbewahrungsfristen entgegenstehen. Eine erteilte Einwilligung können Sie jederzeit widerrufen.',
+        'Wenn Sie das Kontaktformular nutzen, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um die Anfrage zu beantworten. Rechtsgrundlage ist mein berechtigtes Interesse an der Beantwortung nach Art. 6 Abs. 1 lit. f DSGVO.',
+        'Die Daten werden nicht an Dritte weitergegeben und gelöscht, sobald die Anfrage abgeschlossen ist und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.',
       ],
     },
     {
